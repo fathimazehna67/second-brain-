@@ -9,7 +9,7 @@
 // ---------------- CONFIGURATION ----------------
 
 // Add your deployed backend URL here later.
-const API_URL = ""; 
+const API_URL = "https://second-brain-c2fd.onrender.com";
 
 const STORAGE_KEY = "secondBrainData";
 
