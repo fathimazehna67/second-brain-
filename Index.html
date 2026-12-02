@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="SECOND BRAIN — Your intelligent personal productivity space.">
+  <title>SECOND BRAIN — Your Mind, Without Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="showPage('home')">
+      SECOND<span>BRAIN.</span>
+      <small>YOUR MIND, WITHOUT LIMITS.</small>
+    </a>
+
+    <div class="nav-heading">WORKSPACE</div>
+    <nav class="navigation">
+      <button class="nav-link active" data-page="home"><span>⌂</span> Dashboard</button>
+      <button class="nav-link" data-page="ai"><span>✧</span> AI Assistant</button>
+      <button class="nav-link" data-page="notes"><span>▤</span> Smart Notes</button>
+      <button class="nav-link" data-page="tasks"><span>✓</span> My Tasks</button>
+      <button class="nav-link" data-page="planner"><span>▦</span> Planner</button>
+      <button class="nav-link" data-page="goals"><span>◎</span> Goals & Vision</button>
+    </nav>
+
+    <div class="nav-heading">PERSONAL</div>
+    <nav class="navigation">
+      <button class="nav-link" data-page="ideas"><span>✦</span> Idea Vault</button>
+      <button class="nav-link" data-page="profile"><span>◉</span> My Profile</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="gold-line"></div>
+      <p>THINK. CREATE. ACHIEVE.</p>
+      <small>SECOND BRAIN © 2026</small>
+    </div>
+  </aside>
+
+  <!-- MAIN APPLICATION -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR PERSONAL INTELLIGENCE SPACE</div>
+        <h2 id="page-title">Your world, organised.</h2>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showPage('ai')" aria-label="Open AI">✧</button>
+        <div class="avatar">SB</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="home">
+
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">WELCOME TO YOUR SECOND BRAIN</div>
+          <h1>Your mind.<br><span>Without limits.</span></h1>
+          <p>Your ideas, knowledge, ambitions and daily life — intelligently connected in one space.</p>
+          <button class="primary-btn" onclick="showPage('ai')">
+            Explore AI Assistant <span>↗</span>
+          </button>
+        </div>
+        <div class="hero-decoration">✧</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR OVERVIEW</div>
+          <h3>Everything at a glance</h3>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon">▤</div>
+          <p>Total Notes</p>
+          <h2 id="note-count">0</h2>
+          <small>Your knowledge library</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">✓</div>
+          <p>Tasks Created</p>
+          <h2 id="task-count">0</h2>
+          <small>Things to accomplish</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">✦</div>
+          <p>Saved Ideas</p>
+          <h2 id="idea-count">0</h2>
+          <small>Your creative universe</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">◎</div>
+          <p>Active Goals</p>
+          <h2 id="goal-count">0</h2>
+          <small>Your future in progress</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">QUICK ACCESS</div>
+          <h3>Your intelligent workspace</h3>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <button class="feature-card" onclick="showPage('ai')">
+          <span>✧</span><h3>AI Assistant</h3>
+          <p>Ask, explore and create.</p>
+        </button>
+        <button class="feature-card" onclick="showPage('notes')">
+          <span>▤</span><h3>Smart Notes</h3>
+          <p>Capture every important thought.</p>
+        </button>
+        <button class="feature-card" onclick="showPage('tasks')">
+          <span>✓</span><h3>Task Manager</h3>
+          <p>Bring your plans to life.</p>
+        </button>
+        <button class="feature-card" onclick="showPage('planner')">
+          <span>▦</span><h3>Daily Planner</h3>
+          <p>Design your perfect day.</p>
+        </button>
+        <button class="feature-card" onclick="showPage('ideas')">
+          <span>✦</span><h3>Idea Vault</h3>
+          <p>Never lose a brilliant idea.</p>
+        </button>
+        <button class="feature-card" onclick="showPage('goals')">
+          <span>◎</span><h3>My Goals</h3>
+          <p>Turn ambition into action.</p>
+        </button>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">RECENT ACTIVITY</div><h3>Recently created</h3></div>
+      </div>
+      <div class="content-card" id="recent-activity">
+        <p class="empty-state">Your recent activity will appear here.</p>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section class="page" id="ai">
+      <div class="page-intro">
+        <div class="eyebrow">INTELLIGENCE, REIMAGINED</div>
+        <h1>Your AI <span>companion.</span></h1>
+        <p>Think deeper. Learn faster. Create without limits.</p>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-header">
+          <div class="ai-avatar">✧</div>
+          <div><h3>SECOND BRAIN AI</h3><small>AI ASSISTANT</small></div>
+          <span class="online-status">● Ready</span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="bot-message">
+            <strong>SECOND BRAIN ✧</strong>
+            <p>Hello! Welcome to your intelligent workspace. What would you like to explore today?</p>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask anything..." autocomplete="off" required>
+          <button type="submit" class="send-btn" aria-label="Send message">↑</button>
+        </form>
+        <p class="disclaimer">AI responses require the backend API connection.</p>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="notes">
+      <div class="page-intro">
+        <div class="eyebrow">YOUR KNOWLEDGE LIBRARY</div>
+        <h1>Smart <span>Notes.</span></h1>
+        <p>Every thought deserves a place.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Create a new note</h3>
+        <form id="note-form">
+          <input class="field" id="note-title" placeholder="Give your note a title..." required>
+          <textarea class="field" id="note-content" placeholder="Write your thoughts here..." required></textarea>
+          <button class="primary-btn" type="submit">Save Note +</button>
+        </form>
+      </div>
+      <div class="section-heading"><h3>Your collection</h3></div>
+      <div id="notes-list" class="item-list">
+        <p class="empty-state">Your notes will appear here.</p>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="tasks">
+      <div class="page-intro">
+        <div class="eyebrow">MAKE EVERY DAY COUNT</div>
+        <h1>Task <span>Manager.</span></h1>
+        <p>Small steps. Extraordinary progress.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Add a task</h3>
+        <form id="task-form" class="inline-form">
+          <input class="field" id="task-input" placeholder="What needs to be done?" required>
+          <button class="primary-btn" type="submit">Add Task +</button>
+        </form>
+      </div>
+      <div class="section-heading"><h3>Your tasks</h3></div>
+      <div id="tasks-list" class="item-list">
+        <p class="empty-state">Your tasks will appear here.</p>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="page" id="planner">
+      <div class="page-intro">
+        <div class="eyebrow">TAKE CONTROL OF YOUR TIME</div>
+        <h1>Daily <span>Planner.</span></h1>
+        <p>Make space for what matters.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Plan your day</h3>
+        <form id="plan-form">
+          <input class="field" type="date" id="plan-date" required>
+          <input class="field" id="plan-title" placeholder="What are you planning?" required>
+          <input class="field" type="time" id="plan-time" required>
+          <button class="primary-btn" type="submit">Add to Planner +</button>
+        </form>
+      </div>
+      <div id="planner-list" class="item-list"></div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="page" id="goals">
+      <div class="page-intro">
+        <div class="eyebrow">DESIGN YOUR FUTURE</div>
+        <h1>Goals & <span>Vision.</span></h1>
+        <p>Your dreams need a direction.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Create a goal</h3>
+        <form id="goal-form">
+          <input class="field" id="goal-title" placeholder="What do you want to achieve?" required>
+          <textarea class="field" id="goal-description" placeholder="Describe your goal..."></textarea>
+          <button class="primary-btn" type="submit">Create Goal +</button>
+        </form>
+      </div>
+      <div id="goals-list" class="item-list"></div>
+    </section>
+
+    <!-- IDEAS -->
+    <section class="page" id="ideas">
+      <div class="page-intro">
+        <div class="eyebrow">A HOME FOR YOUR IMAGINATION</div>
+        <h1>Idea <span>Vault.</span></h1>
+        <p>Collect the beginnings of something extraordinary.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Capture an idea</h3>
+        <form id="idea-form">
+          <input class="field" id="idea-title" placeholder="Your brilliant idea..." required>
+          <textarea class="field" id="idea-description" placeholder="Explore your idea..."></textarea>
+          <button class="primary-btn" type="submit">Save Idea +</button>
+        </form>
+      </div>
+      <div id="ideas-list" class="item-list"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="profile">
+      <div class="page-intro">
+        <div class="eyebrow">YOUR PERSONAL SPACE</div>
+        <h1>My <span>Profile.</span></h1>
+      </div>
+      <div class="content-card">
+        <div class="profile-large">SB</div>
+        <h3>Welcome to SECOND BRAIN</h3>
+        <p>Make this space your own.</p>
+        <label for="username">Your display name</label>
+        <input class="field" id="username" placeholder="Enter your name">
+        <button class="primary-btn" id="save-profile">Save Profile</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="brand-footer">SECOND BRAIN.</div>
+      <p>YOUR MIND, WITHOUT LIMITS.</p>
+      <small>© 2026 SECOND BRAIN. ALL RIGHTS RESERVED.</small>
+    </footer>
+  </main>
+</div>
+
+<!-- MOBILE NAVIGATION -->
+<nav class="mobile-nav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button data-page="ai"><span>✧</span>AI</button>
+  <button data-page="notes"><span>▤</span>Notes</button>
+  <button data-page="tasks"><span>✓</span>Tasks</button>
+  <button data-page="planner"><span>▦</span>Plan</button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
